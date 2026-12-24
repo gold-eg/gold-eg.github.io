@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0E13">
+<title>الذهب والدولار</title>
+<style>
+  :root{
+    --bg:#0B0E13; --bg2:#121722; --line:#1E2634;
+    --gold:#E3B341; --gold2:#F6D77A; --green:#3DD68C; --red:#FF6B6B;
+    --txt:#F2F5FA; --dim:#8C97A8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(120% 60% at 50% 0%, #16202E 0%, var(--bg) 60%) no-repeat, var(--bg);
+    color:var(--txt);
+    font-family:"Segoe UI","Noto Kufi Arabic",system-ui,-apple-system,"Tahoma",sans-serif;
+    min-height:100vh; padding:0 14px 28px;
+  }
+  header{display:flex; align-items:center; gap:10px; padding:16px 2px 10px}
+  .brand{font-size:20px; font-weight:800; letter-spacing:.2px}
+  .brand .g{color:var(--gold)}
+  .upd{font-size:12px; color:var(--dim); margin-inline-start:auto; text-align:left; line-height:1.35}
+  .upd b{display:block; color:#C9D2E0; font-weight:600}
+  button.refresh{
+    width:42px;height:42px;border-radius:14px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#1A2230,#141A24); color:var(--gold);
+    font-size:19px; display:grid; place-items:center; cursor:pointer; flex:0 0 auto;
+  }
+  button.refresh:active{transform:scale(.95)}
+  button.refresh.busy{animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .card{
+    background:linear-gradient(180deg,var(--bg2),#0E131B);
+    border:1px solid var(--line); border-radius:22px; padding:18px 18px 16px;
+    margin-bottom:12px; position:relative; overflow:hidden;
+  }
+  .card::after{content:""; position:absolute; inset:0; border-radius:22px; pointer-events:none;
+    background:radial-gradient(90% 60% at 100% 0%, rgba(227,179,65,.10), transparent 60%)}
+  .lbl{font-size:13px; color:var(--dim); display:flex; align-items:center; gap:6px}
+  .lbl .tag{font-size:11px; padding:2px 7px; border-radius:8px; background:#1B2431; color:#9FB0C6; border:1px solid #24303F}
+
+  /* الدولار */
+  .fx .row{display:flex; align-items:flex-end; gap:8px; margin-top:6px}
+  .fx .num{font-size:58px; font-weight:800; line-height:1; letter-spacing:-1px;
+    font-variant-numeric:tabular-nums; background:linear-gradient(180deg,#fff,#B9C6D8); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .fx .cur{font-size:20px; color:var(--dim); padding-bottom:8px; font-weight:700}
+  .fx .sub{margin-top:10px; font-size:12px; color:var(--dim); display:flex; gap:10px; flex-wrap:wrap}
+  .fx .sub span b{color:#C9D2E0; font-weight:600}
+
+  /* الذهب */
+  .goldhead{display:flex; align-items:center; gap:8px; margin:2px 4px 10px; font-size:13px; color:var(--dim)}
+  .goldhead::after{content:""; flex:1; height:1px; background:var(--line)}
+  .grid{display:grid; gap:10px}
+  .k{
+    display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:18px;
+    background:linear-gradient(180deg,#151B26,#10151D); border:1px solid var(--line);
+  }
+  .k.best{border-color:#3A2F14; background:linear-gradient(180deg,#1D1910,#12151C)}
+  .k .kt{font-size:15px; font-weight:700; color:#E9EEF6; min-width:64px}
+  .k .kt small{display:block; font-size:11px; color:var(--dim); font-weight:500; margin-top:2px}
+  .k .val{margin-inline-start:auto; text-align:left; display:flex; align-items:baseline; gap:5px}
+  .k .val b{font-size:30px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--gold2)}
+  .k.best .val b{color:#FFD97A}
+  .k .val i{font-style:normal; font-size:12px; color:var(--dim)}
+
+  .pound{display:flex; align-items:center; gap:12px; padding:16px; border-radius:18px;
+    background:linear-gradient(180deg,#1A1710,#111419); border:1px solid #35290F; margin-top:10px}
+  .pound .val b{font-size:26px}
+
+  /* سعر المحلات */
+  .mkt{margin-top:12px; padding:14px 16px; border-radius:18px; border:1px dashed #2B3646; background:#0F141C}
+  .mkt .top{display:flex; align-items:center; gap:8px; font-size:13px; color:#B9C6D8; font-weight:700}
+  .mkt .diff{margin-inline-start:auto; font-size:12px; font-weight:700; padding:3px 9px; border-radius:9px; background:#1B2431; color:#9FB0C6}
+  .mkt .diff.up{color:#FFCF70; background:#241C0D; border:1px solid #3A2C12}
+  .mkt .note{margin-top:9px; font-size:13px; line-height:1.75; color:#B9C6D8}
+  .mkt .note b{color:#FFD97A}
+  .mkt .when{margin-top:9px; font-size:11px; color:#6F7B8C}
+
+  /* الفضة */
+  .ag{display:flex; align-items:center; padding:14px 16px; border-radius:18px; border:1px solid var(--line);
+    background:linear-gradient(180deg,#141922,#0F141C); margin-top:12px}
+  .ag .val b{font-size:24px; color:#D7E0EC}
+  .ag .lbl{font-size:13px}
+
+  /* بانر */
+  .ad{
+    margin:16px 0 10px; height:96px; border-radius:18px; border:1px dashed #2B3646;
+    display:grid; place-items:center; color:#5C6878; font-size:12px; letter-spacing:.4px;
+    background:repeating-linear-gradient(45deg,#0E131A,#0E131A 10px,#111822 10px,#111822 20px);
+  }
+  footer{color:#5C6878; font-size:11px; line-height:1.8; text-align:center; margin-top:6px}
+  footer a{color:#7C8798}
+  .warn{display:none; margin:0 0 12px; padding:10px 14px; border-radius:14px; font-size:12.5px;
+    background:#2A1A12; border:1px solid #4A2A16; color:#FFB48A}
+  .warn.on{display:block}
+  .stale{color:#FFB48A}
+  @media (min-width:560px){ body{max-width:520px; margin:0 auto} }
+</style>
+<meta name="description" content="سعر الدولار والذهب والفضة في مصر، محسوب من السعر العالمي لحظة بلحظة.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الذهب">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<header>
+  <div class="brand">الذهب <span class="g">والدولار</span></div>
+  <div class="upd" id="upd">جارٍ التحديث…</div>
+  <button class="refresh" id="btn" aria-label="تحديث">↻</button>
+</header>
+
+<div class="warn" id="warn"></div>
+
+<section class="card fx">
+  <div class="lbl">الدولار الأمريكي <span class="tag">تحديث يومي</span></div>
+  <div class="row"><div class="num" id="fx">—</div><div class="cur">جنيه</div></div>
+  <div class="sub" id="fxsub"></div>
+</section>
+
+<div class="goldhead">سعر جرام الذهب</div>
+
+<section class="grid">
+  <div class="k"><div class="kt">عيار 24<small>ذهب خالص</small></div><div class="val"><b id="k24">—</b><i>جنيه</i></div></div>
+  <div class="k best"><div class="kt">عيار 21<small>الأكثر تداولًا</small></div><div class="val"><b id="k21">—</b><i>جنيه</i></div></div>
+  <div class="k"><div class="kt">عيار 18<small>مشغولات</small></div><div class="val"><b id="k18">—</b><i>جنيه</i></div></div>
+</section>
+
+<div class="pound k"><div class="kt">الجنيه الذهب<small>٨ جرام عيار ٢١</small></div><div class="val"><b id="kp">—</b><i>جنيه</i></div></div>
+
+<div class="mkt" id="mkt">
+  <div class="top">سعر الصاغة في مصر <span class="diff up" id="mdiff"></span></div>
+  <div class="note">محلات الصاغة بتبيع أعلى من المعادل العالمي بحوالي <b>١٫٥٪ لـ ٢٪</b>، وده هامش التاجر والمصنعية، مش فرق في سعر الذهب نفسه.</div>
+  <div class="when" id="mwhen"></div>
+</div>
+
+<div class="ag k"><div class="lbl">الفضة <span class="tag">عالمي</span></div><div class="val"><b id="ag">—</b><i>جنيه/جرام</i></div></div>
+
+<div class="ad">مساحة إعلان</div>
+
+<footer>
+  الأونصة والفضة: gold-api.com · الدولار: open.er-api.com<br>
+  الأرقام محسوبة من السعر العالمي: سعر الأونصة مقسوم على 31.1035، ومضروب في سعر الدولار وفي معامل العيار
+</footer>
+
+<script>
+"use strict";
+var LS = 'gold.v1';
+var OZ = 31.1035;
+/* ملاحظة الصاغة: مش رقم حيّ، فبتختفي بعد يومين عشان محدش ياخد رقم قديم على إنه النهاردة */
+var MARKET = { d:'2026-12-24', lo:1.5, hi:2.0 };
+var LIM = { fx:[20,150], au:[500,12000], ag:[3,300] };
+
+var S = { fx:null, au:null, ag:null, at:0, warn:'', busy:false };
+
+function $(id){ return document.getElementById(id); }
+function n(v,d){ if(v==null||isNaN(v)) return '—';
+  return Number(v).toLocaleString('en-US',{minimumFractionDigits:d||0, maximumFractionDigits:d||0}); }
+function todayCairo(){ return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'}); }
+function dayDiff(a,b){ var x=Date.parse(a+'T00:00:00Z'), y=Date.parse(b+'T00:00:00Z');
+  return Math.round((y-x)/86400000); }
+function timeStr(ts){
+  if(!ts) return '—';
+  return new Date(ts).toLocaleString('ar-EG-u-nu-latn',
+    {timeZone:'Africa/Cairo', weekday:'long', hour:'2-digit', minute:'2-digit'});
+}
+function ok(v,r){ return typeof v==='number' && isFinite(v) && v>=r[0] && v<=r[1]; }
+
+function save(){ try{ localStorage.setItem(LS, JSON.stringify({fx:S.fx,au:S.au,ag:S.ag,at:S.at})); }catch(e){} }
+function load(){ try{ var r=localStorage.getItem(LS); return r?JSON.parse(r):null; }catch(e){ return null; } }
+
+function grams(){
+  if(!(S.au>0) || !(S.fx>0)) return null;
+  var g24 = S.au/OZ*S.fx;
+  return { g24:g24, g21:g24*0.875, g18:g24*0.75, pound:g24*0.875*8, ag: (S.ag>0 ? S.ag/OZ*S.fx : null) };
+}
+
+function render(){
+  var g = grams();
+  if(g){
+    $('fx').textContent = n(S.fx,2);
+    $('k24').textContent = n(g.g24,0);
+    $('k21').textContent = n(g.g21,0);
+    $('k18').textContent = n(g.g18,0);
+    $('kp').textContent  = n(g.pound,0);
+    $('ag').textContent  = g.ag ? n(g.ag,1) : '—';
+  }
+  $('fxsub').innerHTML = S.at
+    ? '<span>آخر تحديث: <b>'+timeStr(S.at)+'</b></span>'
+    : '<span>لسه مفيش بيانات</span>';
+
+  // ملاحظة الصاغة: تظهر بس لو مقاسة خلال آخر يومين
+  var age = MARKET.d ? dayDiff(MARKET.d, todayCairo()) : 99;
+  var box = $('mkt');
+  if(age >= 0 && age <= 2 && g){
+    box.style.display = '';
+    $('mdiff').innerHTML = '<bdi dir="ltr">+' + MARKET.lo + '% – +' + MARKET.hi + '%</bdi>';
+    $('mwhen').textContent = 'مقاس يوم ' + new Date(MARKET.d+'T12:00:00Z')
+      .toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long', day:'numeric', month:'long', timeZone:'UTC'}) +
+      (age>0 ? ' (قبل ' + age + ' يوم)' : '');
+  } else {
+    box.style.display = 'none';
+  }
+
+  var upd = $('upd');
+  if(S.at){
+    var stale = (Date.now() - S.at) > 15*60*1000;
+    upd.innerHTML = '<b>' + timeStr(S.at) + '</b> ' + (stale ? '<span class="stale">مش محدّث من فترة</span>' : 'بتوقيت القاهرة');
+  }
+  $('warn').className = 'warn' + (S.warn ? ' on' : '');
+  $('warn').textContent = S.warn || '';
+}
+
+function getJSON(url, ms){
+  return new Promise(function(res, rej){
+    var c = new AbortController();
+    var t = setTimeout(function(){ c.abort(); }, ms||9000);
+    fetch(url, {signal:c.signal, cache:'no-store'})
+      .then(function(r){ clearTimeout(t); if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(res).catch(function(e){ clearTimeout(t); rej(e); });
+  });
+}
+
+function fetchAll(){
+  var out = { got:0, warn:'' };
+  var pFx = getJSON('https://open.er-api.com/v6/latest/USD')
+    .then(function(j){
+      var v = j && j.rates && j.rates.EGP;
+      if(ok(v, LIM.fx)){ S.fx = v; out.got++; } else out.warn = 'سعر الدولار جاله رقم غريب، مسحناه.';
+    }).catch(function(){});
+
+  var pAu = getJSON('https://api.gold-api.com/price/XAU')
+    .then(function(j){
+      var v = j && j.price;
+      if(ok(v, LIM.au)){ S.au = v; out.got++; } else out.warn = 'سعر الذهب جاله رقم غريب، مسحناه.';
+    }).catch(function(){});
+
+  var pAg = getJSON('https://api.gold-api.com/price/XAG')
+    .then(function(j){
+      var v = j && j.price;
+      if(ok(v, LIM.ag)){ S.ag = v; out.got++; }
+    }).catch(function(){});
+
+  return Promise.all([pFx,pAu,pAg]).then(function(){
+    if(!out.got) throw new Error('offline');
+    // حماية من قفزة غريبة: نرفض أي تغير أكبر من ١٥٪ عن آخر رقم محفوظ
+    var old = load();
+    if(old && old.fx && S.fx && Math.abs(S.fx/old.fx - 1) > 0.15){
+      S.fx = old.fx; out.warn = 'سعر الدولار اتغير أكتر من ١٥٪ فجأة — محتفظ بالرقم القديم لحد ما نتأكد.';
+    }
+    if(old && old.au && S.au && Math.abs(S.au/old.au - 1) > 0.15){
+      S.au = old.au; out.warn = 'سعر الأونصة اتغير أكتر من ١٥٪ فجأة — محتفظ بالرقم القديم لحد ما نتأكد.';
+    }
+    S.at = Date.now(); S.warn = out.warn; save();
+    return out;
+  });
+}
+
+function refresh(manual){
+  if(S.busy) return;
+  S.busy = true;
+  $('btn').classList.add('busy');
+  if(manual) S.warn = '';
+  fetchAll().then(function(){
+    S.warn = '';
+    render();
+  }).catch(function(){
+    if(!S.fx || !S.au){
+      S.warn = 'مفيش اتصال ومفيش أرقام محفوظة. جرّب تاني.';
+    } else {
+      S.warn = 'مفيش اتصال دلوقتي. اللي تحت ده آخر رقم محفوظ، مش لحظة بلحظة.';
+    }
+    render();
+  }).then(function(){
+    S.busy = false;
+    $('btn').classList.remove('busy');
+  });
+}
+
+(function init(){
+  var c = load();
+  if(c){ S.fx=c.fx; S.au=c.au; S.ag=c.ag; S.at=c.at; }
+  render();
+  refresh(false);
+  setInterval(function(){
+    if(document.visibilityState === 'visible') refresh(false);
+  }, 60000);
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible' && Date.now()-S.at > 60000) refresh(false);
+  });
+  $('btn').addEventListener('click', function(){ refresh(true); });
+})();
+</script>
+<script>
+/* تسجيل السيرفس وركر: مسارات نسبية عشان يشتغل تحت /اسم-الريبو/ */
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' }).catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
