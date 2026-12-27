@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.goldeg.sakina",
+      "sha256_cert_fingerprints": ["D0:24:7D:E9:A9:28:F5:78:A7:9A:D6:E3:33:FB:53:3E:0B:0E:A4:B5:35:90:9F:BE:7F:1A:67:89:20:8A:58:0A"]
+    }
+  }
+]
