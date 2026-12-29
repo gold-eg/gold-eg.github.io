@@ -104,6 +104,33 @@
   .seo summary::before{content:"+"; color:var(--gold); margin-inline-end:7px; font-weight:800}
   .seo details[open] summary::before{content:"−"}
   .seo details p{margin:8px 0 2px; padding-inline-start:18px}
+
+  /* ====== إضافة على الشاشة الرئيسية ====== */
+  .inst{margin:0 0 14px; padding:12px 14px; border:1px solid #2A3444; border-radius:16px;
+        background:linear-gradient(180deg,#141C28,#101722); display:flex; align-items:center; gap:11px}
+  .inst .ico{width:38px;height:38px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+        background:rgba(227,179,65,.13);border:1px solid rgba(227,179,65,.32);color:var(--gold);font-size:17px}
+  .inst .txt{flex:1 1 auto;min-width:0}
+  .inst .t{font-size:13px;font-weight:700;color:#E6ECF5;margin-bottom:2px}
+  .inst .s{font-size:11.5px;color:var(--dim);line-height:1.6}
+  .inst .go{flex:0 0 auto;border:0;border-radius:12px;padding:9px 14px;font-family:inherit;
+        font-size:12.5px;font-weight:800;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1A1206}
+  .inst .x{flex:0 0 auto;border:0;background:none;color:#5C6878;font-size:18px;line-height:1;padding:4px 2px}
+  .inst[hidden]{display:none}
+
+  .ish{position:fixed;inset:0;z-index:60;background:rgba(4,7,11,.72);backdrop-filter:blur(6px);
+       display:none;align-items:flex-end;justify-content:center}
+  .ish.on{display:flex}
+  .ish-in{width:100%;max-width:480px;background:#111823;border:1px solid #26303F;
+       border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+       animation:ishUp .22s ease-out}
+  @keyframes ishUp{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+  .ish h3{margin:0 0 4px;font-size:16px;color:#F2F5FA}
+  .ish p{margin:0 0 14px;font-size:12.5px;color:var(--dim);line-height:1.7}
+  .ish ol{margin:0 0 16px;padding-inline-start:20px;font-size:13px;color:#C9D2E0;line-height:2}
+  .ish ol b{color:var(--gold)}
+  .ish button{width:100%;border:1px solid #2A3444;border-radius:14px;padding:13px;background:#182130;
+       color:#E6ECF5;font-family:inherit;font-size:13.5px;font-weight:700}
   footer{color:#5C6878; font-size:11px; line-height:1.8; text-align:center; margin-top:6px}
   footer a{color:#7C8798}
   .warn{display:none; margin:0 0 12px; padding:10px 14px; border-radius:14px; font-size:12.5px;
@@ -148,6 +175,16 @@
   <button class="refresh" id="btn" aria-label="تحديث">↻</button>
 </header>
 <h1 class="page-h1">سعر الذهب والدولار في مصر النهاردة</h1>
+
+<div class="inst" id="installCard" hidden>
+  <div class="ico">⬇</div>
+  <div class="txt">
+    <div class="t">خُد الموقع على شاشتك</div>
+    <div class="s">يفتح على طول من غير ما تدور عليه</div>
+  </div>
+  <button class="go" id="installGo" type="button">إضافة</button>
+  <button class="x" id="installX" type="button" aria-label="إغلاق">×</button>
+</div>
 
 <div class="warn" id="warn"></div>
 
@@ -369,6 +406,101 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     navigator.serviceWorker.register('./service-worker.js', { scope: './' }).catch(function(){});
   });
 }
+</script>
+
+<div class="ish" id="installSheet">
+  <div class="ish-in">
+    <h3>إزاي تحطه على شاشتك؟</h3>
+    <p id="ishLead"></p>
+    <ol id="ishSteps"></ol>
+    <button type="button" id="ishClose">تمام</button>
+  </div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('installCard');
+  var sheet = document.getElementById('installSheet');
+  var lead = document.getElementById('ishLead');
+  var steps = document.getElementById('ishSteps');
+  if(!card) return;
+
+  var KEY = 'gold.inst.v1';
+  var ua = navigator.userAgent || '';
+  var isStandalone = false;
+  try{
+    isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+                   window.matchMedia('(display-mode: fullscreen)').matches ||
+                   navigator.standalone === true;
+  }catch(e){}
+
+  var seen = false;
+  try{ seen = localStorage.getItem(KEY) === '1'; }catch(e){}
+  if(isStandalone || seen) return;
+
+  var deferred = null;
+
+  function platform(){
+    if(/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+    if(/Android/.test(ua)) return 'android';
+    return 'other';
+  }
+
+  function fill(){
+    var p = platform();
+    if(p === 'ios'){
+      lead.textContent = 'من متصفح سفاري على الآيفون:';
+      steps.innerHTML = '<li>دوس على زر <b>المشاركة</b> (المربع اللي فيه سهم فوق) تحت في النص.</li>' +
+                        '<li>انزل تحت واختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>' +
+                        '<li>دوس <b>«إضافة»</b> فوق يمين.</li>';
+    } else if(p === 'android'){
+      lead.textContent = 'من كروم على الأندرويد:';
+      steps.innerHTML = '<li>دوس على النقط التلاتة <b>⋮</b> فوق يمين.</li>' +
+                        '<li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> أو <b>«تثبيت التطبيق»</b>.</li>' +
+                        '<li>دوس <b>«إضافة»</b>.</li>';
+    } else {
+      lead.textContent = 'من المتصفح:';
+      steps.innerHTML = '<li>دوس على أيقونة التثبيت في شريط العنوان، أو من القايمة اختار <b>«تثبيت»</b>.</li>';
+    }
+  }
+
+  function show(){ card.hidden = false; }
+  function hide(){ card.hidden = true; }
+
+  function dismiss(){
+    hide();
+    try{ localStorage.setItem(KEY, '1'); }catch(e){}
+  }
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    show();
+  });
+
+  window.addEventListener('appinstalled', function(){ dismiss(); });
+
+  document.getElementById('installX').addEventListener('click', dismiss);
+
+  document.getElementById('installGo').addEventListener('click', function(){
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(r){
+        deferred = null;
+        if(r && r.outcome === 'accepted') dismiss(); else hide();
+      }).catch(function(){ hide(); });
+      return;
+    }
+    fill();
+    sheet.classList.add('on');
+  });
+
+  document.getElementById('ishClose').addEventListener('click', function(){
+    sheet.classList.remove('on');
+  });
+  sheet.addEventListener('click', function(e){ if(e.target === sheet) sheet.classList.remove('on'); });
+
+  setTimeout(function(){ if(!deferred) show(); }, 2500);
+})();
 </script>
 </body>
 </html>
