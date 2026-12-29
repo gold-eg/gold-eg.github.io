@@ -90,9 +90,8 @@
 
   /* بانر */
   .ad{
-    margin:16px 0 10px; height:96px; border-radius:18px; border:1px dashed #2B3646;
-    display:grid; place-items:center; color:#5C6878; font-size:12px; letter-spacing:.4px;
-    background:repeating-linear-gradient(45deg,#0E131A,#0E131A 10px,#111822 10px,#111822 20px);
+    margin:16px 0 10px; min-height:50px; display:flex; align-items:center;
+    justify-content:center; overflow:hidden;
   }
   footer{color:#5C6878; font-size:11px; line-height:1.8; text-align:center; margin-top:6px}
   footer a{color:#7C8798}
@@ -145,7 +144,18 @@
 
 <div class="ag k"><div class="lbl">الفضة <span class="tag">عالمي</span></div><div class="val"><b id="ag">—</b><i>جنيه/جرام</i></div></div>
 
-<div class="ad">مساحة إعلان</div>
+<div class="ad" id="adbox">
+<script>
+  atOptions = {
+    'key' : '6dd5c1dd1c6d37b149c42e674e0229e6',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/6dd5c1dd1c6d37b149c42e674e0229e6"></script>
+</div>
 
 <footer>
   الأونصة والفضة: gold-api.com · الدولار: open.er-api.com<br>
