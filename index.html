@@ -161,6 +161,24 @@
   font-size:19px; font-weight:800;
 }
 .sharebar .st{display:block}
+/* ===== زر قناة واتساب ===== */
+.cta{display:grid; gap:9px; margin:2px 0 12px}
+.cta .sharebar{margin:0}
+.chbtn{
+  display:flex; align-items:center; gap:12px; width:100%; padding:14px 16px;
+  border-radius:20px; text-decoration:none; cursor:pointer;
+  background:linear-gradient(180deg,#13251C,#0F1A15); border:1px solid #1F4634;
+  color:#EAF7EF; font-family:inherit; font-size:15px; font-weight:700; text-align:start;
+}
+.chbtn:active{transform:scale(.985)}
+.chbtn .wa{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;
+  background:#25D366;
+}
+.chbtn .wa svg{width:23px;height:23px;fill:#0B1710;display:block}
+.chbtn .ssub{display:block; font-size:11.5px; font-weight:500; color:#9FC7B2; margin-top:3px}
+.chbtn .tagw{font-size:10.5px; font-weight:700; color:#25D366; background:#0F2A1D;
+  border:1px solid #1F4634; border-radius:7px; padding:1px 6px; margin-inline-start:6px; vertical-align:middle}
 .sharebar .ssub{display:block; font-size:11.5px; font-weight:500; color:#9FB0C6; margin-top:3px}
 </style>
 <meta name="description" content="سعر الذهب النهاردة في مصر: عيار 24 وعيار 21 وعيار 18 والجنيه الذهب والفضة، وسعر الدولار مقابل الجنيه. محسوب من السعر العالمي وبيتحدث لوحده.">
@@ -246,10 +264,16 @@
 
 <div class="ag k"><div class="lbl">الفضة <span class="tag">عالمي</span></div><div class="val"><b id="ag">—</b><i>جنيه/جرام</i></div></div>
 
+<div class="cta">
+<a class="chbtn" href="https://whatsapp.com/channel/0029VbAN4Uq3LdQSYO4OB505" target="_blank" rel="noopener">
+  <span class="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35.99 2.51c.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.18-.47-.3z"/></svg></span>
+  <span><span class="st">تابع قناة سعر الذهب في مصر<span class="tagw">واتساب</span></span><span class="ssub">بوست كل يوم الصبح بالأرقام، من غير ما تفتح الموقع</span></span>
+</a>
 <button class="sharebar" id="shareBtn" type="button">
   <span class="si">↗</span>
   <span><span class="st">شارك السعر مع اللي بيسأل</span><span class="ssub">يبعتله الأرقام واللينك في واتساب على طول</span></span>
 </button>
+</div>
 
 <div class="ad" id="adbox">
 <script>
