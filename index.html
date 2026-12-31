@@ -146,6 +146,22 @@
   .warn.on{display:block}
   .stale{color:#FFB48A}
   @media (min-width:560px){ body{max-width:520px; margin:0 auto} }
+
+/* ===== زر المشاركة ===== */
+.sharebar{
+  display:flex; align-items:center; gap:12px; width:100%; margin:2px 0 12px;
+  padding:14px 16px; border-radius:20px; cursor:pointer;
+  background:linear-gradient(180deg,#1F1A10,#12161D); border:1px solid #3A2F14;
+  color:#F6D77A; font-family:inherit; font-size:15px; font-weight:700; text-align:start;
+}
+.sharebar:active{transform:scale(.985)}
+.sharebar .si{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#F6D77A,#E3B341 55%,#B8912F); color:#14161C;
+  font-size:19px; font-weight:800;
+}
+.sharebar .st{display:block}
+.sharebar .ssub{display:block; font-size:11.5px; font-weight:500; color:#9FB0C6; margin-top:3px}
 </style>
 <meta name="description" content="سعر الذهب النهاردة في مصر: عيار 24 وعيار 21 وعيار 18 والجنيه الذهب والفضة، وسعر الدولار مقابل الجنيه. محسوب من السعر العالمي وبيتحدث لوحده.">
 <link rel="canonical" href="https://gold-eg.github.io/">
@@ -155,6 +171,16 @@
 <meta property="og:description" content="عيار 24 و21 و18 والجنيه الذهب والفضة وسعر الدولار، محسوبة من السعر العالمي.">
 <meta property="og:url" content="https://gold-eg.github.io/">
 <meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://gold-eg.github.io/share.png">
+<meta property="og:image:secure_url" content="https://gold-eg.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="سعر الذهب والدولار في مصر النهاردة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سعر الذهب والدولار في مصر النهاردة">
+<meta name="twitter:description" content="عيار 24 و21 و18 والجنيه الذهب والفضة وسعر الدولار، محسوبة من السعر العالمي.">
+<meta name="twitter:image" content="https://gold-eg.github.io/share.png">
 <meta name="robots" content="index,follow">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -219,6 +245,11 @@
 </div>
 
 <div class="ag k"><div class="lbl">الفضة <span class="tag">عالمي</span></div><div class="val"><b id="ag">—</b><i>جنيه/جرام</i></div></div>
+
+<button class="sharebar" id="shareBtn" type="button">
+  <span class="si">↗</span>
+  <span><span class="st">شارك السعر مع اللي بيسأل</span><span class="ssub">يبعتله الأرقام واللينك في واتساب على طول</span></span>
+</button>
 
 <div class="ad" id="adbox">
 <script>
@@ -508,6 +539,40 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   sheet.addEventListener('click', function(e){ if(e.target === sheet) sheet.classList.remove('on'); });
 
   setTimeout(function(){ if(!deferred) show(); }, 2500);
+})();
+</script>
+<script>
+(function(){
+  var SITE = 'https://gold-eg.github.io/';
+  function fmt(v,d){ return (v==null||isNaN(v)) ? '' : Number(v).toLocaleString('en-US',{maximumFractionDigits:d||0}); }
+  function shareText(){
+    var out = ['سعر الذهب النهاردة في مصر'];
+    try{
+      var g = grams();
+      if(g){
+        out.push('عيار 21: ' + fmt(g.g21,0) + ' جنيه');
+        out.push('عيار 24: ' + fmt(g.g24,0) + ' جنيه');
+        out.push('عيار 18: ' + fmt(g.g18,0) + ' جنيه');
+        out.push('الجنيه الذهب: ' + fmt(g.pound,0) + ' جنيه');
+      }
+      if(window.S && S.fx) out.push('الدولار: ' + fmt(S.fx,2) + ' جنيه');
+    }catch(e){}
+    out.push('بيتحدث لوحده على: ' + SITE);
+    return out.join('\n');
+  }
+  function doShare(ev){
+    if(ev) ev.preventDefault();
+    var t = shareText();
+    if(navigator.share){
+      navigator.share({text:t}).catch(function(){});
+    }else{
+      window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank');
+    }
+  }
+  ['shareBtn','shareIc'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('click', doShare);
+  });
 })();
 </script>
 </body>
