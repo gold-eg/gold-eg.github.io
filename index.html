@@ -35,6 +35,37 @@
   .page-h1{font-size:13px; font-weight:600; color:var(--dim); margin:0 2px 12px}
   .upd{font-size:12px; color:var(--dim); margin-inline-start:auto; text-align:left; line-height:1.35}
   .upd b{display:block; color:#C9D2E0; font-weight:600}
+  .upd b.stale{color:#FFB48A}
+
+  /* ===== شريط آخر تحديث ===== */
+  .fresh{display:flex; align-items:flex-start; gap:11px; margin:0 0 12px; padding:12px 14px;
+    border:1px solid #2A3444; border-radius:16px;
+    background:linear-gradient(180deg,#141C28,#101722)}
+  .fresh .dot{width:9px; height:9px; flex:0 0 9px; margin-top:6px; border-radius:50%; background:var(--green);
+    box-shadow:0 0 0 4px rgba(61,214,140,.14)}
+  .fresh .dot.old{background:#FFB48A; box-shadow:0 0 0 4px rgba(255,180,138,.14)}
+  .fresh .ft{flex:1 1 auto; min-width:0}
+  .fresh .t{font-size:13.5px; font-weight:700; color:#E6ECF5}
+  .fresh .t b{color:var(--gold2); font-weight:800; font-variant-numeric:tabular-nums}
+  .fresh .s{font-size:11.5px; color:var(--dim); margin-top:3px; line-height:1.65}
+
+  /* ===== السعرين: بتشتري / بتبيع ===== */
+  .legend{display:flex; flex-wrap:wrap; gap:4px 14px; margin:-2px 4px 10px; font-size:11.5px; color:var(--dim)}
+  .legend b{color:#C9D2E0; font-weight:700}
+  .k .vl{margin-inline-start:auto; display:flex; flex-direction:column; align-items:stretch; gap:3px}
+  .k .vl .val{margin-inline-start:0}
+  .k .s2{font-size:12px; color:#A9B7C8; text-align:start; font-variant-numeric:tabular-nums}
+  .src{margin:8px 4px 0; font-size:11px; color:#6F7B8C; line-height:1.7}
+  .src a{color:#8FA3BE}
+
+  /* ===== بتشتري ولا بتبيع ===== */
+  .bs{margin-top:12px; padding:14px 16px; border-radius:18px; border:1px solid #3A2F14;
+    background:linear-gradient(180deg,#1B1810,#10141B)}
+  .bs .top{font-size:13px; font-weight:800; color:#FFD97A; margin-bottom:8px}
+  .bs ul{margin:0; padding-inline-start:18px; font-size:12.5px; line-height:1.95; color:#B9C6D8}
+  .bs li{margin-bottom:6px}
+  .bs li b{color:#E9EEF6}
+  .bs .foot{margin-top:6px; font-size:11.5px; color:#6F7B8C; line-height:1.75}
   button.refresh{
     width:42px;height:42px;border-radius:14px;border:1px solid var(--line);
     background:linear-gradient(180deg,#1A2230,#141A24); color:var(--gold);
@@ -81,15 +112,6 @@
   .pound{display:flex; align-items:center; gap:12px; padding:16px; border-radius:18px;
     background:linear-gradient(180deg,#1A1710,#111419); border:1px solid #35290F; margin-top:10px}
   .pound .val b{font-size:26px}
-
-  /* سعر المحلات */
-  .mkt{margin-top:12px; padding:14px 16px; border-radius:18px; border:1px dashed #2B3646; background:#0F141C}
-  .mkt .top{display:flex; align-items:center; gap:8px; font-size:13px; color:#B9C6D8; font-weight:700}
-  .mkt .diff{margin-inline-start:auto; font-size:12px; font-weight:700; padding:3px 9px; border-radius:9px; background:#1B2431; color:#9FB0C6}
-  .mkt .diff.up{color:#FFCF70; background:#241C0D; border:1px solid #3A2C12}
-  .mkt .note{margin-top:9px; font-size:13px; line-height:1.75; color:#B9C6D8}
-  .mkt .note b{color:#FFD97A}
-  .mkt .when{margin-top:9px; font-size:11px; color:#6F7B8C}
 
   /* الفضة */
   .ag{display:flex; align-items:center; padding:14px 16px; border-radius:18px; border:1px solid var(--line);
@@ -185,12 +207,12 @@
   border:1px solid #1F4634; border-radius:7px; padding:1px 6px; margin-inline-start:6px; vertical-align:middle}
 .sharebar .ssub{display:block; font-size:11.5px; font-weight:500; color:#9FB0C6; margin-top:3px}
 </style>
-<meta name="description" content="سعر الذهب النهاردة في مصر: عيار 24 وعيار 21 وعيار 18 والجنيه الذهب والفضة، وسعر الدولار مقابل الجنيه. محسوب من السعر العالمي وبيتحدث لوحده.">
+<meta name="description" content="سعر الذهب النهاردة في مصر: عيار 24 وعيار 21 وعيار 18 والجنيه الذهب والفضة وسعر الدولار. لكل عيار سعر «بتشتري» و«بتبيع»، وبيتحدث لوحده.">
 <link rel="canonical" href="https://gold-eg.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="الذهب والدولار">
 <meta property="og:title" content="سعر الذهب والدولار في مصر النهاردة">
-<meta property="og:description" content="عيار 24 و21 و18 والجنيه الذهب والفضة وسعر الدولار، محسوبة من السعر العالمي.">
+<meta property="og:description" content="عيار 24 و21 و18 والجنيه الذهب والفضة وسعر الدولار — سعر «بتشتري» وسعر «بتبيع»، وبيتحدث لوحده.">
 <meta property="og:url" content="https://gold-eg.github.io/">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:image" content="https://gold-eg.github.io/share.png">
@@ -213,11 +235,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"WebSite","@id":"https://gold-eg.github.io/#site","url":"https://gold-eg.github.io/","name":"الذهب والدولار","inLanguage":"ar-EG","description":"سعر الذهب والفضة والدولار في مصر محسوب من السعر العالمي."},
+ {"@type":"WebSite","@id":"https://gold-eg.github.io/#site","url":"https://gold-eg.github.io/","name":"الذهب والدولار","inLanguage":"ar-EG","description":"سعر الذهب والفضة والدولار في مصر: أسعار سوق الذهب المصري للشراء والبيع، والفضة والدولار من السعر العالمي."},
  {"@type":"FAQPage","@id":"https://gold-eg.github.io/#faq","mainEntity":[
-  {"@type":"Question","name":"سعر جرام الذهب النهاردة في مصر بكام؟","acceptedAnswer":{"@type":"Answer","text":"سعر الجرام بيتحسب من سعر الأونصة العالمي: سعر الأونصة مقسوم على 31.1035، ومضروب في سعر الدولار، ومضروب في معامل العيار. الأرقام في الصفحة بتتحدث لوحدها كل ما تفتحها."}},
+  {"@type":"Question","name":"سعر جرام الذهب النهاردة في مصر بكام؟","acceptedAnswer":{"@type":"Answer","text":"الصفحة بتعرض سعر سوق الذهب المصري لكل عيار، وكل عيار ليه سعرين: «بتشتري» اللي بتدفعه للمحل، و«بتبيع» اللي بتقبضه من المحل. الأرقام بتتحدث كل دقيقة خلال سوق الذهب من ١١ الصبح لـ ١٢ بالليل بتوقيت القاهرة."}},
   {"@type":"Question","name":"إيه الفرق بين عيار 24 وعيار 21 وعيار 18؟","acceptedAnswer":{"@type":"Answer","text":"عيار 24 ده ذهب خالص 100%. عيار 21 فيه 87.5% ذهب و12.5% معادن تانية، وهو الأكثر تداولًا في مصر. عيار 18 فيه 75% ذهب، وبيستخدم أكتر في المشغولات."}},
-  {"@type":"Question","name":"ليه سعر المحلات أغلى من السعر اللي في الصفحة؟","acceptedAnswer":{"@type":"Answer","text":"لأن المحل بيزود مصنعية وهامش تاجر، عادة بين 1.5% و2% فوق سعر الجرام العالمي. الصفحة بتعرض سعر المعدن نفسه من غير مصنعية."}},
+  {"@type":"Question","name":"إيه الفرق بين بتشتري وبتبيع؟","acceptedAnswer":{"@type":"Answer","text":"«بتشتري» هو السعر اللي بتدفعه للمحل لما تشتري، و«بتبيع» هو السعر اللي المحل بيدفعه لك لما تبيع. الفرق بينهم مكسب المحل وبيختلف من محل لمحل."}},
+  {"@type":"Question","name":"الأسعار دي فيها مصنعية؟","acceptedAnswer":{"@type":"Answer","text":"لأ، أسعار الجرام في الصفحة بدون مصنعية. المشغولات بيتزاد عليها مصنعية ودمغة، وبتختلف من محل لمحل ومن قطعة لقطعة."}},
   {"@type":"Question","name":"الجنيه الذهب بكام وكام جرام؟","acceptedAnswer":{"@type":"Answer","text":"الجنيه الذهب وزنه 8 جرام من عيار 21، وسعره بيتحسب بضرب سعر جرام 21 في 8."}}
  ]}
 ]}
@@ -250,20 +273,38 @@
   <div class="sub" id="fxsub"></div>
 </section>
 
-<div class="goldhead">سعر جرام الذهب</div>
+<div class="fresh" id="fresh">
+  <span class="dot" id="freshDot"></span>
+  <div class="ft">
+    <div class="t">آخر تحديث <b id="freshTime">—</b> بتوقيت القاهرة</div>
+    <div class="s" id="freshSub">الصفحة بتجيب السعر من مصدره كل ما تفتحها.</div>
+  </div>
+</div>
+
+<div class="goldhead">سعر جرام الذهب النهاردة <span class="tag" id="gsrc">—</span></div>
+<div class="legend">
+  <span><b>بتشتري</b> اللي بتدفعه للمحل</span>
+  <span><b>بتبيع</b> اللي بتقبضه من المحل</span>
+</div>
 
 <section class="grid">
-  <div class="k"><div class="kt">عيار 24<small>ذهب خالص</small></div><div class="val"><b id="k24">—</b><i>جنيه</i></div></div>
-  <div class="k best"><div class="kt">عيار 21<small>الأكثر تداولًا</small></div><div class="val"><b id="k21">—</b><i>جنيه</i></div></div>
-  <div class="k"><div class="kt">عيار 18<small>مشغولات</small></div><div class="val"><b id="k18">—</b><i>جنيه</i></div></div>
+  <div class="k"><div class="kt">عيار 24<small>ذهب خالص</small></div><div class="vl"><div class="val"><b id="k24">—</b><i>جنيه</i></div><div class="s2" id="k24s"></div></div></div>
+  <div class="k best"><div class="kt">عيار 21<small>الأكثر تداولًا</small></div><div class="vl"><div class="val"><b id="k21">—</b><i>جنيه</i></div><div class="s2" id="k21s"></div></div></div>
+  <div class="k"><div class="kt">عيار 18<small>مشغولات</small></div><div class="vl"><div class="val"><b id="k18">—</b><i>جنيه</i></div><div class="s2" id="k18s"></div></div></div>
 </section>
 
-<div class="pound k"><div class="kt">الجنيه الذهب<small>٨ جرام عيار ٢١</small></div><div class="val"><b id="kp">—</b><i>جنيه</i></div></div>
+<div class="pound k"><div class="kt">الجنيه الذهب<small>٨ جرام عيار ٢١</small></div><div class="vl"><div class="val"><b id="kp">—</b><i>جنيه</i></div><div class="s2" id="kps"></div></div></div>
 
-<div class="mkt" id="mkt">
-  <div class="top">سعر الصاغة في مصر <span class="diff up" id="mdiff"></span></div>
-  <div class="note">محلات الصاغة بتبيع أعلى من المعادل العالمي بحوالي <b>١٫٥٪ لـ ٢٪</b>، وده هامش التاجر والمصنعية، مش فرق في سعر الذهب نفسه.</div>
-  <div class="when" id="mwhen"></div>
+<div class="src">المصدر: <a href="https://gramaty.app/prices" target="_blank" rel="noopener">جراماتي <span dir="ltr">(gramaty.app)</span></a> — أرقام سوق الذهب المصري، وبتتحدث كل دقيقة خلال سوق الذهب</div>
+
+<div class="bs">
+  <div class="top">بتشتري ولا بتبيع؟ الفرق في إيه</div>
+  <ul>
+    <li><b>بتشتري</b>: السعر اللي بتدفعه للمحل لما تشتري جرام أو جنيه ذهب.</li>
+    <li><b>بتبيع</b>: السعر اللي المحل بيدفعه لك لما تروح تبيع. أقل من اللي بتشتري بيه، والفرق ده مكسب المحل.</li>
+    <li>الأرقام دي للجرام <b>بدون مصنعية</b>. المشغولات بيتزاد عليها مصنعية ودمغة، وبتختلف من محل لمحل.</li>
+  </ul>
+  <div class="foot">سعر السوق بيتغير خلال اليوم، ومحلين في نفس الشارع ممكن يختلفوا. اسأل المحل قبل ما تتعامل — الأرقام هنا مرجع، مش عرض سعر من محل معيّن.</div>
 </div>
 
 <div class="ag k"><div class="lbl">الفضة <span class="tag">عالمي</span></div><div class="val"><b id="ag">—</b><i>جنيه/جرام</i></div></div>
@@ -297,18 +338,22 @@
 </div>
 
 
-<section class="seo">
-  <h2>إزاي بنحسب سعر الجرام؟</h2>
-  <p>سعر الجرام بيتحسب من سعر الأونصة العالمي: سعر الأونصة مقسوم على <b>31.1035</b> (وزن الأونصة بالجرام)، ومضروب في سعر الدولار مقابل الجنيه، ومضروب في معامل العيار. معامل عيار 24 هو 1، وعيار 21 هو 0.875، وعيار 18 هو 0.75.</p>
-  <p>الأرقام في الصفحة دي بتتحدث لوحدها كل ما تفتحها، ومش محتاجة تسجيل ولا حساب.</p>
+<section class="seo" id="faq">
+  <h2>الأرقام دي بتيجي منين؟</h2>
+  <p>أرقام الذهب في الصفحة دي من <b>سوق الذهب المصري</b> مباشرة، لكل عيار سعرين: <b>بتشتري</b> اللي بتدفعه للمحل، و<b>بتبيع</b> اللي بتقبضه من المحل. الأرقام بتتحدث لوحدها كل دقيقة خلال سوق الذهب، من ١١ الصبح لـ ١٢ بالليل بتوقيت القاهرة.</p>
+  <p>الفضة وسعر الدولار من السعر العالمي: سعر الأونصة مقسوم على <b>31.1035</b> (وزن الأونصة بالجرام) ومضروب في سعر الدولار مقابل الجنيه. كل ده بيتحدث لوحده كل ما تفتح الصفحة، ومش محتاج تسجيل ولا حساب.</p>
 
   <h2>أسئلة شائعة</h2>
   <details>
-    <summary>ليه سعر المحلات أغلى من السعر اللي هنا؟</summary>
-    <p>لأن المحل بيزود مصنعية وهامش تاجر، عادة بين 1.5% و2% فوق سعر المعدن. اللي في الصفحة سعر المعدن نفسه من غير مصنعية.</p>
+    <summary>إيه الفرق بين «بتشتري» و«بتبيع»؟</summary>
+    <p>«بتشتري» هو السعر اللي بتدفعه للمحل لما تشتري. «بتبيع» هو السعر اللي المحل بيدفعه لك لما تبيع. الاتنين مختلفين، والفرق بينهم مكسب المحل، وبيختلف من محل لمحل.</p>
   </details>
   <details>
-    <summary>إيه الفرق بين عيار 24 و21 و18؟</summary>
+    <summary>الأسعار دي فيها مصنعية؟</summary>
+    <p>لأ. دي أسعار الجرام بدون مصنعية. المشغولات بيتزاد عليها مصنعية ودمغة، وبتختلف من محل لمحل ومن قطعة لقطعة.</p>
+  </details>
+  <details>
+    <summary>إيه الفرق بين عيار 24 وعيار 21 وعيار 18؟</summary>
     <p>عيار 24 ذهب خالص. عيار 21 فيه 87.5% ذهب و12.5% معادن تانية، وهو الأكثر تداولًا في مصر. عيار 18 فيه 75% ذهب، وبيستخدم أكتر في المشغولات.</p>
   </details>
   <details>
@@ -318,73 +363,110 @@
 </section>
 
 <footer>
-  الأونصة والفضة: gold-api.com · الدولار: open.er-api.com<br>
-  الأرقام محسوبة من السعر العالمي: سعر الأونصة مقسوم على 31.1035، ومضروب في سعر الدولار وفي معامل العيار
+  أسعار الذهب: <a href="https://gramaty.app/prices" target="_blank" rel="noopener">جراماتي <span dir="ltr">(gramaty.app)</span></a> · الفضة: gold-api.com · الدولار: open.er-api.com<br>
+  أسعار الذهب للجرام بدون مصنعية، وسعر المحل بيختلف — «بتشتري» اللي بتدفعه، و«بتبيع» اللي بتقبضه
 </footer>
 
 <script>
 "use strict";
-var LS = 'gold.v1';
+var LS = 'gold.v2';
 var OZ = 31.1035;
-/* ملاحظة الصاغة: مش رقم حيّ، فبتختفي بعد يومين عشان محدش ياخد رقم قديم على إنه النهاردة */
-var MARKET = { d:'2026-12-24', lo:1.5, hi:2.0 };
-var LIM = { fx:[20,150], au:[500,12000], ag:[3,300] };
+/* سوق الذهب المصري: ملف JSON مجاني بلا مفتاح وCORS مفتوح، ترخيص CC BY 4.0
+   وشرط الترخيص ذكر المصدر — الفوتر وفوق الأرقام فيهم اللينك، متشيلهمش. */
+var EG_API = 'https://api.gramaty.app/v1/latest.json';
+var LIM = { fx:[20,150], au:[500,12000], ag:[3,300], eg:[500,12000] };
 
-var S = { fx:null, au:null, ag:null, at:0, warn:'', busy:false };
+/* at = وقت ما الصفحة جابت الأرقام · egAt = وقت قراءة السوق · egChg = وقت آخر تغير في السعر */
+var S = { fx:null, au:null, ag:null, at:0, auAt:0, fxAt:0,
+          eg:null, egAt:0, egChg:0, warn:'', busy:false };
 
 function $(id){ return document.getElementById(id); }
 function n(v,d){ if(v==null||isNaN(v)) return '—';
   return Number(v).toLocaleString('en-US',{minimumFractionDigits:d||0, maximumFractionDigits:d||0}); }
-function todayCairo(){ return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'}); }
-function dayDiff(a,b){ var x=Date.parse(a+'T00:00:00Z'), y=Date.parse(b+'T00:00:00Z');
-  return Math.round((y-x)/86400000); }
-function timeStr(ts){
+function hmCairo(ts){
   if(!ts) return '—';
-  return new Date(ts).toLocaleString('ar-EG-u-nu-latn',
-    {timeZone:'Africa/Cairo', weekday:'long', hour:'2-digit', minute:'2-digit'});
+  return new Date(ts).toLocaleTimeString('ar-EG-u-nu-latn',
+    {timeZone:'Africa/Cairo', hour:'numeric', minute:'2-digit'});
+}
+function stampCairo(ts){
+  if(!ts) return '—';
+  var d = new Date(ts).toLocaleDateString('ar-EG-u-nu-latn',
+    {timeZone:'Africa/Cairo', weekday:'long', day:'numeric', month:'long'});
+  return d.replace('،','') + ' — ' + hmCairo(ts);
 }
 function ok(v,r){ return typeof v==='number' && isFinite(v) && v>=r[0] && v<=r[1]; }
 
-function save(){ try{ localStorage.setItem(LS, JSON.stringify({fx:S.fx,au:S.au,ag:S.ag,at:S.at})); }catch(e){} }
+function save(){ try{ localStorage.setItem(LS, JSON.stringify({fx:S.fx,au:S.au,ag:S.ag,at:S.at,
+  auAt:S.auAt,fxAt:S.fxAt,eg:S.eg,egAt:S.egAt,egChg:S.egChg})); }catch(e){} }
 function load(){ try{ var r=localStorage.getItem(LS); return r?JSON.parse(r):null; }catch(e){ return null; } }
 
 function grams(){
   if(!(S.au>0) || !(S.fx>0)) return null;
   var g24 = S.au/OZ*S.fx;
-  return { g24:g24, g21:g24*0.875, g18:g24*0.75, pound:g24*0.875*8, ag: (S.ag>0 ? S.ag/OZ*S.fx : null) };
+  return { g24:g24, g21:g24*0.875, g18:g24*0.75, pound:g24*0.875*8, ag:(S.ag>0 ? S.ag/OZ*S.fx : null) };
+}
+
+function put(id, sellId, p, alt){
+  if(!p || !(p.buy>0)) return false;
+  var a = $(id); if(!a) return false;
+  a.textContent = n(p.buy,0);
+  var b = sellId ? $(sellId) : null;
+  if(b) b.textContent = (p.sell>0) ? 'بتبيع ' + n(p.sell,0) : (alt||'');
+  return true;
 }
 
 function render(){
   var g = grams();
-  if(g){
-    $('fx').textContent = n(S.fx,2);
+  var eg = S.eg || null;
+  var loc = !!(eg && eg.k21 && eg.k24 && eg.k18);
+  var gs = $('gsrc');
+
+  if(loc){
+    put('k24','k24s',eg.k24); put('k21','k21s',eg.k21); put('k18','k18s',eg.k18);
+    put('kp','kps',eg.pound);
+    if(gs) gs.textContent = 'سوق مصر';
+  } else if(g){
+    /* احتياطي: سعر المعدن العالمي المكافئ — ومكتوب صريح إنه مش سعر المحلات */
     $('k24').textContent = n(g.g24,0);
     $('k21').textContent = n(g.g21,0);
     $('k18').textContent = n(g.g18,0);
     $('kp').textContent  = n(g.pound,0);
-    $('ag').textContent  = g.ag ? n(g.ag,1) : '—';
+    ['k24s','k21s','k18s','kps'].forEach(function(id){ var e=$(id); if(e) e.textContent='سعر عالمي مكافئ'; });
+    if(gs) gs.textContent = 'عالمي';
   }
+  if(S.fx) $('fx').textContent = n(S.fx,2);
+  if(g && g.ag) $('ag').textContent = n(g.ag,1);
+
   $('fxsub').innerHTML = S.at
-    ? '<span>آخر تحديث: <b>'+timeStr(S.at)+'</b></span>'
+    ? '<span>سعر الدولار محدّث <b>'+(S.fxAt ? hmCairo(S.fxAt) : hmCairo(S.at))+'</b></span>'
     : '<span>لسه مفيش بيانات</span>';
 
-  // ملاحظة الصاغة: تظهر بس لو مقاسة خلال آخر يومين
-  var age = MARKET.d ? dayDiff(MARKET.d, todayCairo()) : 99;
-  var box = $('mkt');
-  if(age >= 0 && age <= 2 && g){
-    box.style.display = '';
-    $('mdiff').innerHTML = '<bdi dir="ltr">+' + MARKET.lo + '% – +' + MARKET.hi + '%</bdi>';
-    $('mwhen').textContent = 'مقاس يوم ' + new Date(MARKET.d+'T12:00:00Z')
-      .toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long', day:'numeric', month:'long', timeZone:'UTC'}) +
-      (age>0 ? ' (قبل ' + age + ' يوم)' : '');
-  } else {
-    box.style.display = 'none';
+  /* شريط آخر تحديث: وقت قراءة سوق الذهب + وقت آخر تغير في السعر */
+  var ft = $('freshTime'), fs = $('freshSub'), fd = $('freshDot');
+  if(ft && fs){
+    var when = S.egAt || S.at;
+    if(when){
+      var old = (Date.now() - when) > 15*60*1000;
+      ft.textContent = stampCairo(when);
+      if(fd) fd.className = 'dot' + (old ? ' old' : '');
+      var bits = [];
+      if(S.egChg) bits.push('السعر اتغيّر آخر مرة ' + hmCairo(S.egChg));
+      else if(S.egAt) bits.push('آخر قراءة للسوق ' + hmCairo(S.egAt));
+      if(!loc) bits.push('مفيش اتصال بسوق مصر دلوقتي — اللي فوق سعر المعدن العالمي');
+      fs.textContent = (bits.length ? bits.join(' · ') + '. ' : '') +
+        (old ? 'دوس ↻ تجيب آخر رقم.' : 'الأسعار بتتغير خلال اليوم، فافتح الصفحة تاني قبل ما تنقل رقم.');
+    } else {
+      ft.textContent = '—';
+      fs.textContent = 'بنحمّل الأسعار دلوقتي…';
+    }
   }
 
   var upd = $('upd');
   if(S.at){
     var stale = (Date.now() - S.at) > 15*60*1000;
-    upd.innerHTML = '<b>' + timeStr(S.at) + '</b> ' + (stale ? '<span class="stale">مش محدّث من فترة</span>' : 'بتوقيت القاهرة');
+    upd.innerHTML = stale
+      ? '<b class="stale">مش محدّث</b><span>دوس ↻</span>'
+      : '<b>لحظي</b><span>' + (loc ? 'من سوق مصر' : 'من السعر العالمي') + '</span>';
   }
   $('warn').className = 'warn' + (S.warn ? ' on' : '');
   $('warn').textContent = S.warn || '';
@@ -402,16 +484,40 @@ function getJSON(url, ms){
 
 function fetchAll(){
   var out = { got:0, warn:'' };
+
+  /* 1) سوق الذهب المصري — ده المصدر الأساسي لأرقام الذهب */
+  var pEg = getJSON(EG_API)
+    .then(function(j){
+      var p = j && j.prices;
+      if(!p || !p['24'] || !p['21'] || !p['18']) return;
+      var e = {
+        k24:{ buy:+p['24'].buy, sell:+p['24'].sell },
+        k21:{ buy:+p['21'].buy, sell:+p['21'].sell },
+        k18:{ buy:+p['18'].buy, sell:+p['18'].sell }
+      };
+      if(p.gold_pound) e.pound = { buy:+p.gold_pound.buy, sell:+p.gold_pound.sell };
+      if(ok(e.k24.buy,LIM.eg) && ok(e.k21.buy,LIM.eg) && ok(e.k18.buy,LIM.eg)){
+        S.eg = e; out.got++;
+        var a = Date.parse(j.checked_at || '');       if(isFinite(a)) S.egAt  = a;
+        var c = Date.parse(j.price_changed_at || '');  if(isFinite(c)) S.egChg = c;
+      }
+    }).catch(function(){});
+
   var pFx = getJSON('https://open.er-api.com/v6/latest/USD')
     .then(function(j){
       var v = j && j.rates && j.rates.EGP;
-      if(ok(v, LIM.fx)){ S.fx = v; out.got++; } else out.warn = 'سعر الدولار جاله رقم غريب، مسحناه.';
+      if(ok(v, LIM.fx)){ S.fx = v; out.got++;
+        S.fxAt = (j && j.time_last_update_unix) ? j.time_last_update_unix*1000 : 0;
+      } else out.warn = 'سعر الدولار جاله رقم غريب، مسحناه.';
     }).catch(function(){});
 
   var pAu = getJSON('https://api.gold-api.com/price/XAU')
     .then(function(j){
       var v = j && j.price;
-      if(ok(v, LIM.au)){ S.au = v; out.got++; } else out.warn = 'سعر الذهب جاله رقم غريب، مسحناه.';
+      if(ok(v, LIM.au)){ S.au = v; out.got++;
+        var t = j && j.updatedAt ? Date.parse(j.updatedAt) : NaN;
+        S.auAt = isFinite(t) ? t : 0;
+      } else out.warn = 'سعر الذهب جاله رقم غريب، مسحناه.';
     }).catch(function(){});
 
   var pAg = getJSON('https://api.gold-api.com/price/XAG')
@@ -420,9 +526,9 @@ function fetchAll(){
       if(ok(v, LIM.ag)){ S.ag = v; out.got++; }
     }).catch(function(){});
 
-  return Promise.all([pFx,pAu,pAg]).then(function(){
+  return Promise.all([pEg,pFx,pAu,pAg]).then(function(){
     if(!out.got) throw new Error('offline');
-    // حماية من قفزة غريبة: نرفض أي تغير أكبر من ١٥٪ عن آخر رقم محفوظ
+    /* حماية من قفزة غريبة: نرفض أي تغير أكبر من ١٥٪ عن آخر رقم محفوظ */
     var old = load();
     if(old && old.fx && S.fx && Math.abs(S.fx/old.fx - 1) > 0.15){
       S.fx = old.fx; out.warn = 'سعر الدولار اتغير أكتر من ١٥٪ فجأة — محتفظ بالرقم القديم لحد ما نتأكد.';
@@ -444,10 +550,10 @@ function refresh(manual){
     S.warn = '';
     render();
   }).catch(function(){
-    if(!S.fx || !S.au){
+    if(!S.eg && (!S.fx || !S.au)){
       S.warn = 'مفيش اتصال ومفيش أرقام محفوظة. جرّب تاني.';
     } else {
-      S.warn = 'مفيش اتصال دلوقتي. اللي تحت ده آخر رقم محفوظ، مش لحظة بلحظة.';
+      S.warn = 'مفيش اتصال دلوقتي. اللي فوق آخر رقم محفوظ، مش لحظة بلحظة.';
     }
     render();
   }).then(function(){
@@ -458,7 +564,9 @@ function refresh(manual){
 
 (function init(){
   var c = load();
-  if(c){ S.fx=c.fx; S.au=c.au; S.ag=c.ag; S.at=c.at; }
+  if(c){ S.fx=c.fx; S.au=c.au; S.ag=c.ag; S.at=c.at;
+         S.auAt=c.auAt||0; S.fxAt=c.fxAt||0;
+         S.eg=c.eg||null; S.egAt=c.egAt||0; S.egChg=c.egChg||0; }
   render();
   refresh(false);
   setInterval(function(){
@@ -580,15 +688,26 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   function shareText(){
     var out = ['سعر الذهب النهاردة في مصر'];
     try{
-      var g = grams();
-      if(g){
-        out.push('عيار 21: ' + fmt(g.g21,0) + ' جنيه');
-        out.push('عيار 24: ' + fmt(g.g24,0) + ' جنيه');
-        out.push('عيار 18: ' + fmt(g.g18,0) + ' جنيه');
-        out.push('الجنيه الذهب: ' + fmt(g.pound,0) + ' جنيه');
+      var e = (typeof S !== 'undefined') ? S.eg : null;
+      if(e && e.k21){
+        if(typeof stampCairo === 'function' && S.egAt) out[0] += ' · ' + stampCairo(S.egAt);
+        out.push('عيار 21: بتشتري ' + fmt(e.k21.buy,0) + ' · بتبيع ' + fmt(e.k21.sell,0));
+        out.push('عيار 24: بتشتري ' + fmt(e.k24.buy,0) + ' · بتبيع ' + fmt(e.k24.sell,0));
+        out.push('عيار 18: بتشتري ' + fmt(e.k18.buy,0) + ' · بتبيع ' + fmt(e.k18.sell,0));
+        if(e.pound) out.push('الجنيه الذهب: بتشتري ' + fmt(e.pound.buy,0) + ' · بتبيع ' + fmt(e.pound.sell,0));
+      } else {
+        var g = grams();
+        if(g){
+          out.push('عيار 21: ' + fmt(g.g21,0) + ' جنيه');
+          out.push('عيار 24: ' + fmt(g.g24,0) + ' جنيه');
+          out.push('عيار 18: ' + fmt(g.g18,0) + ' جنيه');
+          out.push('الجنيه الذهب: ' + fmt(g.pound,0) + ' جنيه');
+        }
       }
       if(window.S && S.fx) out.push('الدولار: ' + fmt(S.fx,2) + ' جنيه');
-    }catch(e){}
+      out.push('الأسعار بدون مصنعية، والمصنعية بتتزاد على المشغولات');
+      out.push('المصدر: جراماتي (gramaty.app)');
+    }catch(err){}
     out.push('بيتحدث لوحده على: ' + SITE);
     return out.join('\n');
   }
