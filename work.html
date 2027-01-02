@@ -130,6 +130,19 @@
   .mini p{font-size:13.5px}
   .t3{background:linear-gradient(135deg,#2a2340,#12304a)}
 
+
+  .grp{margin-bottom:26px}
+  .grp h3{font-size:16.5px;font-weight:800;margin-bottom:10px;color:var(--txt)}
+  .plist{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.02)}
+  .prow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;border-bottom:1px solid var(--line)}
+  .prow:last-child{border-bottom:none}
+  .prow .nm{font-weight:700;font-size:14.8px;line-height:1.5}
+  .prow .nm small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.5}
+  .prow .pr{font-weight:800;color:var(--gold2);white-space:nowrap;font-size:15.5px;text-align:left}
+  .prow .pr small{display:block;font-weight:400;font-size:11.5px;color:var(--mut);margin-top:2px}
+  .tagx{display:inline-block;font-size:10.5px;color:#231a05;background:linear-gradient(135deg,var(--gold),var(--gold2));padding:1px 8px;border-radius:999px;font-weight:800;margin-right:7px;vertical-align:middle;position:relative;top:-1px}
+  .note{color:var(--mut);font-size:13.5px;margin-top:14px}
+
   @media (max-width:560px){
     .nav{padding:14px 0}
     .brand{font-size:15px}
@@ -182,45 +195,96 @@
     </div>
         </section>
 
-  <section>
+    <section>
     <h2 class="h2">الخدمات والأسعار</h2>
-    <p class="sub">السعر واضح من الأول، ومفيش مفاجآت في الآخر.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>صفحة واحدة لنشاطك</h3>
-        <p>صفحة واحدة لنشاطك: الخدمات أو المنيو، صور، وأزرار واتساب واتصال. عربي مظبوط ومتجاوب على كل الشاشات.</p>
-        <div class="price"><b>٧٥٠</b><i>جنيه</i></div>
-        <div class="tag">التسليم: يومين</div>
+    <p class="sub">السعر والتسليم مكتوبين من الأول، ومفيش مفاجآت في الآخر.</p>
+    <div class="grp">
+      <h3>صفحات ومواقع</h3>
+      <div class="plist">
+      <div class="prow">
+        <div class="nm"><span class="tagx">الأكثر طلبًا</span>صفحة واحدة لنشاطك<small>الخدمات أو المنيو، صور، أزرار واتساب واتصال، عربي مظبوط</small></div>
+        <div class="pr">٧٥٠ جنيه<small>يومين</small></div>
       </div>
-      <div class="card">
-        <h3>تطبيق ويب صغير</h3>
-        <p>حاسبة أو قايمة أو متابعة أقساط. يفتح من لينك، يشتغل أوفلاين، ويتثبت على الشاشة الرئيسية.</p>
-        <div class="price"><b>٢٠٠٠</b><i>جنيه</i></div>
-        <div class="tag">التسليم: ٤ أيام</div>
+      <div class="prow">
+        <div class="nm">قايمة منيو أو منتجات بالصور<small>منيو مطعم أو قايمة منتجات بأسعار وصور، تتحدّث بسهولة</small></div>
+        <div class="pr">٦٠٠ جنيه<small>يومين</small></div>
       </div>
-      <div class="card">
-        <h3>تظبيط صفحة موجودة</h3>
-        <p>أصلّح العرض على الموبايل والسرعة والخطوط والاتجاه العربي، وأبعتلك تقرير بالمشاكل قبل وبعد.</p>
-        <div class="price"><b>٥٠٠</b><i>جنيه</i></div>
-        <div class="tag">التسليم: يوم</div>
+      <div class="prow">
+        <div class="nm">صفحة حجز مواعيد<small>العميل يحجز ميعاد من غير ما يكلمك، ويوصلك على واتساب</small></div>
+        <div class="pr">١٢٠٠ جنيه<small>٣ أيام</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">نسخة إنجليزية من صفحتك<small>نفس الصفحة بالإنجليزي جانب العربي</small></div>
+        <div class="pr">٥٠٠ جنيه<small>يومين</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">تظبيط صفحة موجودة<small>العرض على الموبايل، السرعة، الخطوط، الاتجاه، مع تقرير قبل وبعد</small></div>
+        <div class="pr">٥٠٠ جنيه<small>يوم</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">سرعة وظهور في جوجل<small>تسريع الصفحة وتحسين ظهورها في نتايج البحث</small></div>
+        <div class="pr">٧٠٠ جنيه<small>يومين</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">دومين واستضافة<small>أظبطلك الدومين والاستضافة والتشغيل من الأول للآخر</small></div>
+        <div class="pr">٣٠٠ جنيه<small>يوم</small></div>
+      </div>
       </div>
     </div>
-  </section>
-
-  <section>
-    <h2 class="h2">أقدر أعمل كمان</h2>
-    <p class="sub">أي حاجة من دول، السعر على حسب الطلب — ابعتلي وأنا أقولك.</p>
-    <div class="mini">
-      <div class="card"><h3>ألعاب موبايل في المتصفح</h3><p>لعبة بسيطة تفتح من لينك وتشتغل على الموبايل من غير تحميل.</p></div>
-      <div class="card"><h3>تطبيق أندرويد (APK)</h3><p>أحوّل موقعك أو فكرتك لملف APK يتثبت على الموبايل.</p></div>
-      <div class="card"><h3>ريلز وفيديوهات قصيرة</h3><p>ريل ٣٠ ثانية لمنتجك أو خدمتك، بصوت وتعليق وصور.</p></div>
-      <div class="card"><h3>أدوات داخلية للشركات</h3><p>بحث وأرشفة ملفات ومستندات لفريق العمل بدل ما تدور بإيدك.</p></div>
-      <div class="card"><h3>قايمة منتجات أو منيو</h3><p>قايمة بأسعار وصور تفتح على الموبايل وتتحدّث بسهولة.</p></div>
-      <div class="card"><h3>تحديث موقع قديم</h3><p>أحدّث الشكل والمحتوى والسرعة من غير ما الموقع يتكسر.</p></div>
+    <div class="grp">
+      <h3>تطبيقات وأدوات</h3>
+      <div class="plist">
+      <div class="prow">
+        <div class="nm"><span class="tagx">الأكثر طلبًا</span>تطبيق ويب صغير<small>حاسبة، قايمة، متابعة أقساط أو مصاريف، يفتح من لينك ويشتغل أوفلاين</small></div>
+        <div class="pr">٢٠٠٠ جنيه<small>٤ أيام</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">تحويل موقعك لتطبيق على الموبايل<small>ملف APK يتثبت على الموبايل ويشتغل زي التطبيقات</small></div>
+        <div class="pr">٢٥٠٠ جنيه<small>٤ أيام</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">لوحة تحكم لمتابعة الطلبات أو المخزون<small>تشوف الطلبات والأصناف وتعدّل من الموبايل</small></div>
+        <div class="pr">٢٥٠٠ جنيه<small>٥ أيام</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">أداة بحث وأرشفة ملفات<small>لفريق العمل: يدور في آلاف الملفات والمستندات ويلاقيها في ثانية</small></div>
+        <div class="pr">٣٠٠٠ جنيه<small>أسبوع</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">حاسبة أو أداة تفاعلية<small>حاسبة أقساط أو تكلفة أو أي حسابات لموقعك</small></div>
+        <div class="pr">٨٠٠ جنيه<small>يومين</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">لعبة بسيطة في المتصفح<small>لعبة تفتح من لينك وتشتغل على الموبايل من غير تحميل</small></div>
+        <div class="pr">٢٥٠٠ جنيه<small>أسبوع</small></div>
+      </div>
+      </div>
     </div>
+    <div class="grp">
+      <h3>محتوى وصور</h3>
+      <div class="plist">
+      <div class="prow">
+        <div class="nm">ريل ٣٠ ثانية<small>فيديو قصير بصوت وتعليق وصور، جاهز للنشر</small></div>
+        <div class="pr">٣٠٠ جنيه<small>يوم</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">باقة ٤ ريلز<small>أربع فيديوهات بسعر أرخص</small></div>
+        <div class="pr">١٠٠٠ جنيه<small>٤ أيام</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">صورة بوست أو إعلان<small>تصميم صورة لعرض أو إعلان</small></div>
+        <div class="pr">١٥٠ جنيه<small>يوم</small></div>
+      </div>
+      <div class="prow">
+        <div class="nm">باقة ١٠ صور سوشيال<small>عشر صور متسقة لصفحتك</small></div>
+        <div class="pr">١٠٠٠ جنيه<small>٣ أيام</small></div>
+      </div>
+      </div>
+    </div>
+    <p class="note">مش لاقي اللي محتاجه؟ ابعته وأنا أقولك ينفع ولا لأ وسعره قبل ما تدفع.</p>
   </section>
 
-  <section>
+<section>
     <h2 class="h2">بيشتغل إزاي</h2>
     <p class="sub">٣ خطوات ومش محتاج تعرف أي حاجة تقنية.</p>
     <div class="steps">
